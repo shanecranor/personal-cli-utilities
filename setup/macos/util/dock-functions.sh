@@ -6,26 +6,19 @@
 # usage: add_app_to_dock "Application Name"
 # example add_app_to_dock "/System/Applications/Music.app"
 function add_app_to_dock {
-  app="${1}"
-
-  if open -Ra "${app}"; then
-    echo "$app added to the Dock."
-
-    defaults write com.apple.dock persistent-apps -array-add "<dict>
-                <key>tile-data</key>
-                <dict>
-                    <key>file-data</key>
-                    <dict>
-                        <key>_CFURLString</key>
-                        <string>${app}</string>
-                        <key>_CFURLStringType</key>
-                        <integer>0</integer>
-                    </dict>
-                </dict>
-            </dict>"
-  else
-    echo "ERROR: Application $1 not found."
-  fi
+  local app="$1"
+  defaults write com.apple.dock persistent-apps -array-add "<dict>
+    <key>tile-data</key>
+    <dict>
+      <key>file-data</key>
+      <dict>
+        <key>_CFURLString</key>
+        <string>${app}</string>
+        <key>_CFURLStringType</key>
+        <integer>0</integer>
+      </dict>
+    </dict>
+  </dict>"
 }
 
 # adds a folder to macOS Dock
@@ -112,11 +105,11 @@ function add_small_spacer_to_dock {
 }
 
 function clear_apps_from_dock {
-  defaults delete com.apple.dock persistent-apps
+  defaults write com.apple.dock persistent-apps -array
 }
 
 function clear_others_from_dock {
-  defaults delete com.apple.dock persistent-others
+  defaults write com.apple.dock persistent-others -array
 }
 
 function clear_dock {

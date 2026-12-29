@@ -1,55 +1,41 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# enable dock auto-hide
+# Appearance and typing. Holding a key repeats it instead of opening the accent menu.
+defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+
+# Dock and Mission Control
 defaults write com.apple.dock autohide -bool true
-
-# disable dock auto-hide animation
-defaults write com.apple.dock "autohide-time-modifier" -float "0"
-
-# disable dock show animation
-defaults write com.apple.dock "autohide-delay" -float "0"
-
-# make hidden app icons translucent in the dock
+defaults write com.apple.dock autohide-time-modifier -float 0
+defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock showhidden -bool true
-
-# group windows by application in mission control
-defaults write com.apple.dock "expose-group-apps" -bool "true"
-
-# speed up mission control animation
+defaults write com.apple.dock magnification -bool false
+defaults write com.apple.dock show-recents -bool false
+defaults write com.apple.dock expose-group-apps -bool true
 defaults write com.apple.dock expose-animation-duration -float 0.1
-
-#restart dock to apply changes
 killall Dock >/dev/null 2>&1 || true
 
-# disable window tiling animations (I also recommend setting keyboard shortcuts to ctrl + option + arrow keys for tiling windows)
 defaults write com.apple.WindowManager DisableTilingAnimations -bool true
-killall WindowManager
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+killall WindowManager >/dev/null 2>&1 || true
 
-# show file extensions by default
-defaults write NSGlobalDomain "AppleShowAllExtensions" -bool "true"
-
-# show hidden files in finder
-defaults write com.apple.finder "AppleShowAllFiles" -bool "true"
-
-# show path bar in finder
-defaults write com.apple.finder "ShowPathbar" -bool "true"
-
-# set finder default view to column view
-defaults write com.apple.finder "FXPreferredViewStyle" -string "clmv"
-
-# DO NOT save to iCloud by default
-defaults write NSGlobalDomain "NSDocumentSaveNewDocumentsToCloud" -bool "false"
-# restart finder to apply changes
+# Finder: columns, visible extensions and hidden files, search the current folder.
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
+defaults write com.apple.finder AppleShowAllFiles -bool true
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder ShowStatusBar -bool true
+defaults write com.apple.finder FXPreferredViewStyle -string clmv
+defaults write com.apple.finder FXDefaultSearchScope -string SCcf
+defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 killall Finder >/dev/null 2>&1 || true
 
-# use plain text mode by default in TextEdit
-defaults write com.apple.TextEdit "RichText" -bool "false"
+defaults write com.apple.TextEdit RichText -bool false
+defaults write com.apple.TextEdit SmartQuotes -bool false
 
-# disable smart quotes in TextEdit
-defaults write com.apple.TextEdit "SmartQuotes" -bool "false"
-killall TextEdit >/dev/null 2>&1 || true
-
-# show battery percentage in menu bar
 defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
 killall ControlCenter >/dev/null 2>&1 || true

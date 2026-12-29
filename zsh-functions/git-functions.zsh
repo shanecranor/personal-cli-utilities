@@ -1,5 +1,14 @@
 unalias gbr 2>/dev/null || true
 
+git() {
+  if [[ $# -eq 2 && $1 == checkout && $2 == main &&
+    $(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) == "$HOME/code/pmk-code/.git" ]]; then
+    command git default
+  else
+    command git "$@"
+  fi
+}
+
 gbr() {
   local branch
 

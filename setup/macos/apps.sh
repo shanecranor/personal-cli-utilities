@@ -27,8 +27,8 @@ optional=(
   "Spotify:spotify"
   "Obsidian:obsidian"
   "Beekeeper Studio:beekeeper-studio"
-  "darktable:darktable"
   "BetterDisplay:betterdisplay"
+  "Radix:radix"
   "BambuStudio:bambu-studio"
   "Amazon Photos:amazon-photos"
   "Parsec:parsec"
@@ -60,9 +60,17 @@ if (( ${#choices[@]} > 0 )); then
   fi
   selected="$(gum choose --no-limit --selected='*' --label-delimiter=':' \
     --height="${#choices[@]}" --header="Select optional apps to install" "${choices[@]}")"
+  failed=()
   while IFS= read -r cask; do
-    if [[ -n "$cask" ]]; then
-      brew install --cask "$cask"
+    if [[ -n "$cask" ]] && ! brew install --cask "$cask"; then
+      failed+=("$cask")
     fi
   done <<< "$selected"
+  if (( ${#failed[@]} )); then
+    echo "Setup will continue. Retry failed optional apps with: brew install --cask ${failed[*]}" >&2
+  fi
+fi
+
+if ! is_installed "darktable:darktable"; then
+  echo "Skipping darktable. Homebrew disabled its cask after a Gatekeeper check failed. See https://www.darktable.org/install/"
 fi
